@@ -1,0 +1,81 @@
+# Construit le projet Godot (C#) et publie une Release GitHub
+# à chaque push d'un tag de la forme v1.0.0, v0.2, etc.
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch: # permet aussi de lancer le build à la main (sans release)
+
+permissions:
+  contents: write # nécessaire pour créer la Release
+
+env:
+  GODOT_VERSION: "4.7.2"
+  GODOT_STATUS: "stable"
+  PROJECT_NAME: "RobotMaker"
+
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Récupérer le code
+        uses: actions/checkout@v4
+
+      - name: Installer .NET 8
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "8.0.x"
+
+      - name: Installer Godot .NET et les export templates
+        run: |
+          V="${GODOT_VERSION}-${GODOT_STATUS}"
+          BASE="https://github.com/godotengine/godot/releases/download/${V}"
+          wget -q "${BASE}/Godot_v${V}_mono_linux_x86_64.zip"
+          wget -q "${BASE}/Godot_v${V}_mono_export_templates.tpz"
+
+          unzip -q "Godot_v${V}_mono_linux_x86_64.zip" -d "$HOME/godot"
+          GODOT_BIN=$(find "$HOME/godot" -type f -name "Godot_v*_mono_linux.x86_64" | head -n1)
+          chmod +x "$GODOT_BIN"
+          echo "GODOT=$GODOT_BIN" >> "$GITHUB_ENV"
+
+          TEMPLATES="$HOME/.local/share/godot/export_templates/${GODOT_VERSION}.${GODOT_STATUS}.mono"
+          mkdir -p "$TEMPLATES"
+          unzip -q "Godot_v${V}_mono_export_templates.tpz" -d /tmp/templates
+          mv /tmp/templates/templates/* "$TEMPLATES/"
+
+      - name: Importer les assets
+        run: $GODOT --headless --import --path . || true
+
+      - name: Export Windows
+        run: |
+          mkdir -p build/windows
+          $GODOT --headless --path . --export-release "Windows Desktop" build/windows/${PROJECT_NAME}.exe
+          test -f build/windows/${PROJECT_NAME}.exe
+
+      - name: Export Linux
+        run: |
+          mkdir -p build/linux
+          $GODOT --headless --path . --export-release "Linux" build/linux/${PROJECT_NAME}.x86_64
+          test -f build/linux/${PROJECT_NAME}.x86_64
+
+      - name: Créer les archives
+        run: |
+          NAME="${PROJECT_NAME}-${GITHUB_REF_NAME}"
+          (cd build/windows && zip -qr "../../${NAME}-windows.zip" .)
+          (cd build/linux && zip -qr "../../${NAME}-linux.zip" .)
+          ls -lh *.zip
+
+      - name: Conserver les archives (artefacts du workflow)
+        uses: actions/upload-artifact@v4
+        with:
+          name: builds
+          path: "*.zip"
+
+      - name: Publier la Release
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: "*.zip"
+          generate_release_notes: true

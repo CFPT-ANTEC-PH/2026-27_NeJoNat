@@ -23,3 +23,6 @@ mono_crash.*.json
 
 # Sauvegardes de projet générées par Godot
 *.csproj.old*
+
+# Builds exportés
+build/
