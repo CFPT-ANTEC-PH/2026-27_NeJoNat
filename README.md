@@ -34,6 +34,65 @@ Les robots se personnalisent dans la scène **Constructor** (Main Menu → New R
 
 Le bouton **Play** ouvre la carte interactive avec le robot configuré. Les robots y attendent **▶ Démarrer** pour qu'on puisse d'abord tracer la ligne et poser les obstacles ; **↺ Replacer** les remet à leur point de départ, et **Poser** ajoute un robot sauvegardé au choix, avec ses propres réglages (son nom s'affiche au-dessus). Quand on change la taille du robot, tout suit : roues (physique comprise), collisions, supports capteurs, roue avant.
 
+## Installation et lancement du projet
+
+### Version requise
+
+| Outil | Version |
+|---|---|
+| Godot | **4.7.2 stable, version .NET** (aussi appelée *mono*, celle qui gère le C#) |
+| SDK .NET | **8.0** |
+
+> ⚠️ La version « standard » de Godot (sans .NET) ne peut pas ouvrir le projet : les scripts sont en C#.
+> La version est fixée dans `global.json` et `RobotMaker.csproj` (`Godot.NET.Sdk/4.7.2`).
+
+### 1. Installer le SDK .NET 8
+
+```powershell
+winget install Microsoft.DotNet.SDK.8
+```
+
+Ou depuis [dotnet.microsoft.com](https://dotnet.microsoft.com/download/dotnet/8.0). Vérifier avec `dotnet --list-sdks` (une ligne `8.0.x` doit apparaître).
+
+### 2. Installer GodotHub
+
+[GodotHub](https://github.com/Rykode/Golem) (nouveau nom : **GOLEM**) est un gestionnaire de versions et de projets Godot (comme Unity Hub). Il permet d'installer la bonne version de Godot et d'ouvrir le projet avec.
+
+**Windows** (au choix) :
+
+```powershell
+winget install Ryko.GodotHub
+```
+
+```powershell
+scoop bucket add extras
+scoop install godothub
+```
+
+Ou télécharger l'installateur `GodotHub-x.y.z-windows-x64-setup.exe` sur la [page des releases](https://github.com/Rykode/Golem/releases).
+
+**macOS / Linux** : fichier `.dmg` (macOS), `.deb`, `.rpm` ou `.AppImage` (Linux) sur la même page des releases.
+
+### 3. Installer Godot 4.7.2 .NET dans GodotHub
+
+1. Ouvrir GodotHub → onglet **Versions** → **Available versions**.
+2. Choisir **4.7.2 stable** en version **.NET** et l'installer.
+
+### 4. Récupérer et ouvrir le projet
+
+```powershell
+git clone https://github.com/CFPT-ANTEC-PH/2026-27_NeJoNat.git
+```
+
+1. Dans GodotHub, onglet **Projects** → ajouter / importer un projet → choisir le dossier cloné (celui qui contient `project.godot`).
+2. Si GodotHub indique que la version du projet n'est pas installée, il propose de l'installer : accepter.
+3. Lancer le projet : l'éditeur Godot s'ouvre.
+4. Au premier lancement, compiler le C# avec le bouton **Build** (marteau, en haut à droite) ou `Alt + B`, puis lancer avec **▶** (`F5`).
+
+> Sans GodotHub : télécharger **Godot 4.7.2 .NET** sur [godotengine.org](https://godotengine.org/download/archive/4.7.2-stable/), décompresser, lancer `Godot_v4.7.2-stable_mono_win64.exe` puis **Importer** le fichier `project.godot`.
+
+> Pour simplement jouer sans installer Godot : les versions compilées (Windows / Linux) sont dans les **Releases** du dépôt GitHub.
+
 ## Commandes
 
 | Action | Touche |
@@ -77,7 +136,7 @@ Masses, forces et frottements sont ceux d'objets réels :
 
 ## Outils utilisés
 
-- **Godot** — moteur de jeu utilisé pour la simulation 3D et la programmation du comportement des robots
+- **Godot 4.7.2 (.NET)** — moteur de jeu utilisé pour la simulation 3D et la programmation du comportement des robots
 - **Blender** — modélisation 3D des robots
 
 ## État d'avancement
