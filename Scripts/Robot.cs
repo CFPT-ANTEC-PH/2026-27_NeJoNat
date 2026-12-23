@@ -210,17 +210,9 @@ public partial class Robot : VehicleBody3D
             ? CommandeAuto()
             : (Input.GetAxis("down", "up"), Input.GetAxis("right", "left"));
 
-        // Ralentit à l'approche d'un obstacle pour pouvoir s'arrêter à DistanceArret
-        // (v² = 2 × décélération × distance restante ; reculer et tourner restent possibles).
-        // On planifie avec la moitié de Deceleration pour garder de la marge (retard des moteurs).
+        // Ralentit à l'approche d'un obstacle (reculer et tourner restent possibles)
         if (AntiCollision && Capteurs == TypeCapteurs.Avant && avance > 0f)
-        {
-            // Distance d'arrêt plus grande que la portée : l'obstacle n'est vu qu'une fois trop près, pile à l'arrêt.
-            // On garde au moins la moitié de la portée pour freiner.
-            float arret = Mathf.Min(DistanceArret, PorteeCapteurs / 2f);
-            float vitesseSure = Mathf.Sqrt(Deceleration * Mathf.Max(DistanceObstacle - arret, 0f));
-            avance = Mathf.Min(avance, vitesseSure / MaxSpeed);
-        }
+            avance = Mathf.Min(avance, VitesseSure(DistanceObstacle, DistanceArret, PorteeCapteurs, Deceleration) / MaxSpeed);
 
         // Consigne lissée, en u/s (on freine plus fort qu'on accélère)
         float cible = avance * MaxSpeed;
@@ -249,6 +241,17 @@ public partial class Robot : VehicleBody3D
 
         if (RoueAvant == TypeRoueAvant.RoueFolle)
             UpdateCaster(dt);
+    }
+
+    // Vitesse maximale (u/s) pour pouvoir encore s'arrêter à distanceArret de l'obstacle
+    // (v² = 2 × décélération × distance restante).
+    // On planifie avec la moitié de la décélération pour garder de la marge (retard des moteurs).
+    public static float VitesseSure(float distanceObstacle, float distanceArret, float portee, float deceleration)
+    {
+        // Distance d'arrêt plus grande que la portée : l'obstacle n'est vu qu'une fois trop près, pile à l'arrêt.
+        // On garde au moins la moitié de la portée pour freiner.
+        float arret = Mathf.Min(distanceArret, portee / 2f);
+        return Mathf.Sqrt(deceleration * Mathf.Max(distanceObstacle - arret, 0f));
     }
 
     // Remet le robot là où il a été posé, à l'arrêt

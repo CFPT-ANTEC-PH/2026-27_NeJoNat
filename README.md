@@ -8,7 +8,7 @@ Projet de simulation 3D réalisé par **Nathan**, **Joao** et **Nelson**.
 
 Le but de ce projet est de réaliser une simulation 3D sur Godot mettant en scène des robots autonomes.
 
-Les robots évoluent sur une table de **3 mètres par 6 mètres**, bordée de rebords de **10 centimètres**. Chaque robot est équipé de divers capteurs lui permettant de se déplacer et de suivre un chemin précis.
+Les robots évoluent sur une table de **3 mètres par 6 mètres**, bordée de rebords de **10 centimètres** d'épaisseur (environ 20 cm de haut). Chaque robot est équipé de divers capteurs lui permettant de se déplacer et de suivre un chemin précis.
 
 ### Structure d'un robot
 
@@ -116,11 +116,11 @@ git clone https://github.com/CFPT-ANTEC-PH/2026-27_NeJoNat.git
 | `Scripts/` | `Robot.cs` (conduite, réglages, dimensions), `RobotAuto.cs` (pilotage automatique), constructeur, sauvegarde, caméra |
 | `InteractiveMap/` | carte interactive : dessin de ligne au sol, ajout d'objets, caméra libre |
 | `Assets/` | modèles 3D (Blender) |
-| `Tests/` | tests automatiques (rotation, stabilité, suivi de ligne, pose, déplacement et infos des robots, sauvegarde, poussée d'une balle et de chaque objet, roulement, évitement en douceur, objets au repos, inclinaison et capteurs vers le sol) |
+| `Tests/` | tests automatiques MSTest et [rapport de test](Tests/RAPPORT_DE_TEST.md) |
 
 ### Échelle
 
-**1 unité Godot = 10 cm** : la table fait 30 × 60 unités (3 m × 6 m) avec des rebords de 1 unité (10 cm), le robot environ 1,7 × 2,8 unités (17 × 28 cm). La gravité est donc de 98 unités/s² (= 9,8 m/s²).
+**1 unité Godot = 10 cm** : la table fait 30 × 60 unités (3 m × 6 m) avec des rebords de 1 unité (10 cm) d'épaisseur, le robot environ 1,7 × 2,8 unités (17 × 28 cm). La gravité est donc de 98 unités/s² (= 9,8 m/s²).
 
 ### Physique réaliste
 
@@ -134,10 +134,30 @@ Masses, forces et frottements sont ceux d'objets réels :
 | Balle | caoutchouc creux de 10 cm : 100 g, rebondit, résistance au roulement (≈ 45 cm parcourus lancée à 30 cm/s) |
 
 
+## Tests
+
+Les tests automatiques utilisent **MSTest**. Ils vérifient les calculs du robot (arrêt devant un obstacle, évitement), la sauvegarde et les valeurs des scènes (table, rebords, gravité, masses, capteurs). Ils se lancent sans ouvrir Godot, à la racine du projet :
+
+```powershell
+dotnet test Tests/RobotMaker.Tests.csproj
+```
+
+On peut aussi les lancer depuis l'explorateur de tests de Visual Studio en ouvrant `RobotMaker.sln`.
+
+| Fichier | Contenu |
+|---|---|
+| `TestsAntiCollision.cs` | vitesse autorisée selon la distance de l'obstacle |
+| `TestsEvitement.cs` | force du virage selon la distance de l'obstacle |
+| `TestsSauvegarde.cs` | nom des fichiers et liste des réglages sauvegardés |
+| `TestsScenes.cs` | valeurs des scènes comparées aux exigences du projet |
+
+La physique, la souris et l'affichage se testent à la main dans Godot. L'environnement, les cas de test, les résultats attendus et obtenus et leur analyse sont dans le [rapport de test](Tests/RAPPORT_DE_TEST.md).
+
 ## Outils utilisés
 
 - **Godot 4.7.2 (.NET)** — moteur de jeu utilisé pour la simulation 3D et la programmation du comportement des robots
 - **Blender** — modélisation 3D des robots
+- **MSTest 4.0.2** — tests automatiques
 
 ## État d'avancement
 
@@ -155,12 +175,14 @@ Masses, forces et frottements sont ceux d'objets réels :
 - [x] Deux types de roue avant (roue folle / glisseur)
 - [x] Constructeur : personnalisation du robot (apparence, dimensions, moteur, capteurs)
 - [x] Sauvegarde / chargement des robots (automatique, fichiers `user://robots/*.cfg`)
+- [x] Tests automatiques MSTest et rapport de test
+- [x] Tests manuels du rapport de test
 
 ## Bugs connus
 
 | Bug | Statut | Sources |
 |---|---|---|
-| La gravité (9,8) n'était pas mise à l'échelle 1 unité = 10 cm : les chutes étaient environ 3 fois plus lentes qu'en vrai | Fixé : gravité 98, suspensions 10 × plus raides, amortisseurs × √10 (`TestStabilite`) | — |
+| La gravité (9,8) n'était pas mise à l'échelle 1 unité = 10 cm : les chutes étaient environ 3 fois plus lentes qu'en vrai | Fixé : gravité 98, suspensions 10 × plus raides, amortisseurs × √10 | — |
 | Les roues passent à travers le sol | Fixé | [Vidéo YouTube](https://www.youtube.com/watch?v=Wj1FfilAe2Y), [Doc VehicleBody3D](https://docs.godotengine.org/en/stable/classes/class_vehiclebody3d.html), [Asset Library](https://godotengine.org/asset-library/asset/1879) |
 
 ## Journal de bord

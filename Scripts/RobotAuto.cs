@@ -138,9 +138,15 @@ public partial class Robot
         if (_sensEvitement == 0f)
             _sensEvitement = g > d ? 1f : g < d ? -1f : GD.Randf() < 0.5f ? 1f : -1f;
 
-        // Vu dès la portée des capteurs (ou DistanceEvitement si elle est plus courte) : on commence à tourner tout doucement
-        float debut = Mathf.Max(PorteeCapteurs, DistanceEvitement), fin = DistanceEvitement * 0.5f;
-        float urgence = Mathf.Clamp((debut - proche) / (debut - fin), 0f, 1f);
+        float urgence = Urgence(proche, PorteeCapteurs, DistanceEvitement);
         return (VitesseAuto * (1f - urgence), _sensEvitement * urgence * VirageEvitement);
+    }
+
+    // De 0 (obstacle à peine vu : on commence à tourner tout doucement) à 1 (tout près : on tourne sur place).
+    // Commence dès la portée des capteurs, ou distanceEvitement si la portée est plus courte.
+    public static float Urgence(float distance, float portee, float distanceEvitement)
+    {
+        float debut = Mathf.Max(portee, distanceEvitement), fin = distanceEvitement * 0.5f;
+        return Mathf.Clamp((debut - distance) / (debut - fin), 0f, 1f);
     }
 }

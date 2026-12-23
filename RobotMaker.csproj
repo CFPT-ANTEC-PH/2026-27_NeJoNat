@@ -4,4 +4,8 @@
     <TargetFramework Condition=" '$(GodotTargetPlatform)' == 'android' ">net9.0</TargetFramework>
     <EnableDynamicLoading>true</EnableDynamicLoading>
   </PropertyGroup>
+  <!-- Les tests MSTest ont leur propre projet : ne pas les compiler dans le jeu -->
+  <ItemGroup>
+    <Compile Remove="Tests/**" />
+  </ItemGroup>
 </Project>

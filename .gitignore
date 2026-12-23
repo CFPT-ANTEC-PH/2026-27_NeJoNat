@@ -26,3 +26,8 @@ mono_crash.*.json
 
 # Builds exportés
 build/
+
+# Tests MSTest
+Tests/bin/
+Tests/obj/
+TestResults/
