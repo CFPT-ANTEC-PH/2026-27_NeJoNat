@@ -188,3 +188,7 @@ La physique, la souris et l'affichage se testent à la main dans Godot. L'enviro
 ## Journal de bord
 
 Le suivi détaillé de l'avancement du projet : [Journal de bord](https://docs.google.com/document/d/1H4nKOKKnprnX5YsHTaftCW5wJqea41p1ubrGYx5cAO8)
+
+## Documentation utlisateur
+
+[Documentation utlisateur](https://docs.google.com/document/d/1H4nKOKKnprnX5YsHTaftCW5wJqea41p1ubrGYx5cAO8)
