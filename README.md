@@ -4,6 +4,14 @@
 
 Projet de simulation 3D réalisé par **Nathan**, **Joao** et **Nelson**.
 
+## Documentation
+
+| Document | Pour | Lire | PDF |
+|---|---|---|---|
+| Guide utilisateur | utiliser le jeu | [Markdown](Doc/md/Guide_utilisateur.md) | [PDF](Doc/Guide_utilisateur.pdf) |
+| Documentation technique | comprendre et modifier le code | [Markdown](Doc/md/Documentation_technique.md) | [PDF](Doc/Documentation_technique.pdf) |
+| Rapport de test | voir les tests et leurs résultats | [Markdown](Doc/md/Rapport_de_test.md) | [PDF](Doc/Rapport_de_test.pdf) |
+
 ## Description du projet
 
 Le but de ce projet est de réaliser une simulation 3D sur Godot mettant en scène des robots autonomes.
@@ -97,8 +105,8 @@ git clone https://github.com/CFPT-ANTEC-PH/2026-27_NeJoNat.git
 
 | Action | Touche |
 |---|---|
-| Avancer / reculer | `up` / `down` |
-| Tourner | `left` / `right` |
+| Avancer / reculer (pilotage manuel) | `W` / `S` (`Z` / `S` en AZERTY) |
+| Tourner (pilotage manuel) | `A` / `D` (`Q` / `D` en AZERTY) |
 | Tourner la caméra | glisser clic gauche ou droit (constructeur) / clic droit maintenu (carte) |
 | Bouger la caméra (carte) | clic droit maintenu + `ZQSD` / `WASD`, `E` / `Q` monter / descendre |
 | Zoom | molette |
@@ -116,7 +124,8 @@ git clone https://github.com/CFPT-ANTEC-PH/2026-27_NeJoNat.git
 | `Scripts/` | `Robot.cs` (conduite, réglages, dimensions), `RobotAuto.cs` (pilotage automatique), constructeur, sauvegarde, caméra |
 | `InteractiveMap/` | carte interactive : dessin de ligne au sol, ajout d'objets, caméra libre |
 | `Assets/` | modèles 3D (Blender) |
-| `Tests/` | tests automatiques MSTest et [rapport de test](Tests/RAPPORT_DE_TEST.md) |
+| `Tests/` | tests automatiques MSTest |
+| `Doc/` | [documentation](#documentation) en PDF, sources Markdown et images dans `Doc/md/` |
 
 ### Échelle
 
@@ -151,7 +160,7 @@ On peut aussi les lancer depuis l'explorateur de tests de Visual Studio en ouvra
 | `TestsSauvegarde.cs` | nom des fichiers et liste des réglages sauvegardés |
 | `TestsScenes.cs` | valeurs des scènes comparées aux exigences du projet |
 
-La physique, la souris et l'affichage se testent à la main dans Godot. L'environnement, les cas de test, les résultats attendus et obtenus et leur analyse sont dans le [rapport de test](Tests/RAPPORT_DE_TEST.md).
+La physique, la souris et l'affichage se testent à la main dans Godot. L'environnement, les cas de test, les résultats attendus et obtenus et leur analyse sont dans le [rapport de test](Doc/md/Rapport_de_test.md).
 
 ## Outils utilisés
 

@@ -39,7 +39,7 @@ Les nœuds Godot (`Robot`, `CapteurAvant`...) ne peuvent pas être créés hors 
 
 ## 3. Exigences couvertes
 
-Le mandat était volontairement ouvert : réaliser un « robot maker », c'est-à-dire créer un robot et le simuler en 3D. L'équipe a donc fixé elle-même les exigences ci-dessous, reprises de la description du projet dans le [README](../README.md).
+Le mandat était volontairement ouvert : réaliser un « robot maker », c'est-à-dire créer un robot et le simuler en 3D. L'équipe a donc fixé elle-même les exigences ci-dessous, reprises de la description du projet dans le [README](../../README.md).
 
 | N° | Exigence | Cas de test |
 |---|---|---|
@@ -103,14 +103,14 @@ Réalisés à la main dans Godot (`F5`).
 
 | N° | Étapes | Résultat attendu | Résultat | Date / testeur |
 |---|---|---|---|---|
-| TM01 | Capteurs avant, pilotage manuel. Poser un cube devant le robot, garder `up` appuyé | le robot ralentit et s'arrête sans toucher le cube | ✅ Réussi | 23.12.2026 / Nelson |
+| TM01 | Capteurs avant, pilotage manuel. Poser un cube devant le robot, garder `W` appuyé | le robot ralentit et s'arrête sans toucher le cube | ✅ Réussi | 23.12.2026 / Nelson |
 | TM02 | Capteurs avant, automatique. Poser 3 objets, **Démarrer** | le robot tourne progressivement et ne touche rien | ✅ Réussi | 23.12.2026 / Nelson |
 | TM03 | Capteurs bas, automatique. Tracer une ligne avec virages, **Démarrer** | le robot suit la ligne jusqu'au bout | ✅ Réussi | 23.12.2026 / Nelson |
 | TM04 | Comme TM03, avec un croisement et un petit trou | il garde sa ligne et passe le trou | ✅ Réussi | 23.12.2026 / Nelson |
 | TM05 | Constructeur : changer couleur, longueur et type de roue avant | l'aperçu change en direct | ✅ Réussi | 23.12.2026 / Nelson |
 | TM06 | Créer un robot, quitter, relancer, le charger | tous les réglages sont retrouvés | ✅ Réussi | 23.12.2026 / Nelson |
 | TM07 | Pousser cube, cylindre et balle avec le robot | les objets bougent, le robot ne se renverse pas | ✅ Réussi | 23.12.2026 / Nelson |
-| TM08 | Pilotage manuel : `up`, `down`, `left`, `right` | le robot avance, recule, tourne des deux côtés | ✅ Réussi | 23.12.2026 / Nelson |
+| TM08 | Pilotage manuel : `W`, `S`, `A`, `D` | le robot avance, recule, tourne des deux côtés | ✅ Réussi | 23.12.2026 / Nelson |
 
 ## 7. Analyse et suivi
 
